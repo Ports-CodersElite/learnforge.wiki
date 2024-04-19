@@ -5,7 +5,7 @@
 
 
 ***
-
+## Constructor
 ```js
     constructor() {
         super();
@@ -24,7 +24,7 @@
 
 
 ***
-
+## connectedCallback
 ```js
     connectedCallback() {
         this.shadow = this.attachShadow({ mode: 'open'});
@@ -34,6 +34,7 @@
 * On creation of the web component a shadowDom is attached and all styling is added.
 
 ***
+## setQuestion
 ```js
     setQuestion(_name) {
         if(this.questionHTML === undefined) {
@@ -53,6 +54,7 @@ QuizQuestion.setQuestion('What is the chemical formula for water?');
 ```
 
 ***
+## setOptions
 ```js
     //expects an array
     setOptions(_options) {
@@ -67,6 +69,7 @@ QuizQuestion.setOptions(['CO₂', 'H2O', 'CH3COOH', 'C3H6O'])
 
 
 ***
+## setAnswer
 ```js
     setAnswer(_ans) {
         this.qustionAnswer = _ans;
@@ -94,6 +97,7 @@ QuizQuestion.setOptions(['CO₂', 'H2O', 'CH3COOH', 'C3H6O'])
 ```
 
 ***
+## createInPage
 ```js
     createInPage() {
         this.questionHTML = document.createElement('h1');
@@ -121,6 +125,7 @@ QuizQuestion.createInPage();
 
 
 ***
+## submit
 ```js
     submit(e) {
         console.log("User Ans: " + e.target.textContent);
