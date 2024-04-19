@@ -1,0 +1,98 @@
+# quiz_question.mjs
+quiz_question.mjs is a web component that will be used by the quiz_manager.mjs (Not implemented yet).
+
+***
+
+```js
+    connectedCallback() {
+        this.shadow = this.attachShadow({ mode: 'open'});
+        this.addStyle();
+    }
+```
+On creation of the web component a shadowDom is attached and all styling is added.
+
+***
+```js
+    setQuestion(_name) {
+        if(this.questionHTML === undefined) {
+            this.questionHTML = document.createElement('h1');
+            this.questionHTML.textContent = _name;
+            this.shadow.append(this.questionHTML);
+            return;
+        }
+        this.questionHTML.textContent = _name;
+    }
+```
+* Creates HTML Element if it doesn't already exist
+* Assigns textContent to the passed in _name (This var will be renamed)
+
+```js
+QuizQuestion.setQuestion('What is the chemical formula for water?');
+```
+
+***
+```js
+    //expects an array
+    setOptions(_options) {
+        this.options = _options;
+    }
+```
+* Takes in an array of options. 
+
+```js 
+QuizQuestion.setOptions(['CO₂', 'H2O', 'CH3COOH', 'C3H6O'])
+```
+
+
+***
+```js
+    setAnswer(_ans) {
+        this.qustionAnswer = _ans;
+
+        
+        // Hidden on creation
+        this.correctDiv = document.createElement('div');
+        this.correctDiv.classList.add(['alert'], ['alert-success'], ['hide']);
+        this.correctDiv.textContent = "Correct";
+
+        // Hidden on creation
+        this.incorrectDiv = document.createElement('div');
+        this.incorrectDiv.classList.add(['alert'], ['alert-danger'], ['hide']);
+        this.incorrectDiv.textContent = "Incorrect. Answer: " + this.qustionAnswer;
+
+        this.shadow.append(this.correctDiv, this.incorrectDiv);
+    }
+```
+* Takes an answer which will be used later to check the question. 
+* Creates a correct/incorrect div. These are used to let the user know if they got the question correct or incorrect
+* Appends element to shadowDom
+
+```js 
+QuizQuestion.setOptions(['CO₂', 'H2O', 'CH3COOH', 'C3H6O'])
+```
+
+***
+```js
+    createInPage() {
+        this.questionHTML = document.createElement('h1');
+        this.questionHTML.textContent = this.question;
+        this.questionHTML.classList.add('fs-1');
+
+        this.shadow.append(this.questionHTML);
+
+        for(let i = 0; i < this.options.length; i++){
+            const btn = document.createElement('button');
+            btn.textContent = this.options[i];
+            btn.classList.add(['btn'], ['btn-primary'], ['m-2']);
+            btn.addEventListener('click', this.submit);
+            this.shadow.append(btn);
+        }
+    }
+```
+* Creates a h1 to hold the question (setQuestion does this aswell however depending on order of code will decide which one acutally creates the element)
+* Adds bootstrap fontsize 1
+* Appends question h1 to page
+* for loop creates a button for each option. styles each button and adds event listener to submit function
+```js 
+QuizQuestion.createInPage();
+```
