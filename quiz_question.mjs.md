@@ -96,3 +96,33 @@ QuizQuestion.setOptions(['CO₂', 'H2O', 'CH3COOH', 'C3H6O'])
 ```js 
 QuizQuestion.createInPage();
 ```
+
+
+***
+```js
+    submit(e) {
+        console.log("User Ans: " + e.target.textContent);
+        console.log("Ans: " + this.qustionAnswer);
+        
+        if(e.target.textContent === this.qustionAnswer) {
+            // Makes sure incorrect and correct arent displaying at same time
+            if(!this.incorrectDiv.classList.contains('hide')){
+                this.incorrectDiv.classList.add('hide');
+            }
+            this.correctDiv.classList.remove('hide');
+            return;
+        }
+        
+        // Makes sure incorrect and correct arent displaying at same time
+        if(!this.correctDiv.classList.contains('hide')){
+            this.correctDiv.classList.add('hide');
+        }
+        this.incorrectDiv.classList.remove('hide');
+    }
+```
+* Checks if the button textContent is === the question answer.
+* If the button textContent === question answer it displays correctDiv.
+* If the button textContent !== question answer it displays incorrectDiv.
+
+
+
