@@ -3,6 +3,26 @@
 * Web Componenet
 * Will be used by the quiz_manager.mjs to display questions to the user (quiz_manager.mjs not created yet)
 
+
+***
+
+```js
+    constructor() {
+        super();
+        this.question;
+        this.options = [];
+        this.qustionAnswer;
+        this.setOptions = this.setOptions.bind(this);
+        this.createInPage = this.createInPage.bind(this);
+        this.setQuestion = this.setQuestion.bind(this);
+        this.submit = this.submit.bind(this);
+        this.setAnswer = this.setAnswer.bind(this);
+    }
+```
+* Creates important variables for use later.
+* binds functions to web component
+
+
 ***
 
 ```js
