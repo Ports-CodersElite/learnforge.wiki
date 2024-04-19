@@ -1,1 +1,1 @@
-Footer
+learnforge wiki!
