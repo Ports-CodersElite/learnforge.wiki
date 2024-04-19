@@ -1,5 +1,7 @@
 # quiz_question.mjs
-quiz_question.mjs is a web component that will be used by the quiz_manager.mjs (Not implemented yet).
+## Basic information
+* Web Componenet
+* Will be used by the quiz_manager.mjs to display question to the user (quiz_manager.mjs not created yet)
 
 ***
 
@@ -23,8 +25,8 @@ quiz_question.mjs is a web component that will be used by the quiz_manager.mjs (
         this.questionHTML.textContent = _name;
     }
 ```
-* Creates HTML Element if it doesn't already exist
-* Assigns textContent to the passed in _name (This var will be renamed)
+* Creates HTML Element if it doesn't already exist.
+* Assigns _name (This var will be renamed) to the textContent of HTML Element.
 
 ```js
 QuizQuestion.setQuestion('What is the chemical formula for water?');
