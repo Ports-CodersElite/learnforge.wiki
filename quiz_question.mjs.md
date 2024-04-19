@@ -64,7 +64,7 @@ QuizQuestion.setQuestion('What is the chemical formula for water?');
 * Takes in an array of options. 
 
 ```js 
-QuizQuestion.setOptions(['CO₂', 'H2O', 'CH3COOH', 'C3H6O'])
+QuizQuestion.setOptions(['CO₂', 'H2O', 'CH3COOH', 'C3H6O']);
 ```
 
 
@@ -93,7 +93,7 @@ QuizQuestion.setOptions(['CO₂', 'H2O', 'CH3COOH', 'C3H6O'])
 * Appends element to shadowDom
 
 ```js 
-QuizQuestion.setOptions(['CO₂', 'H2O', 'CH3COOH', 'C3H6O'])
+QuizQuestion.setAnswer('H2O');
 ```
 
 ***
