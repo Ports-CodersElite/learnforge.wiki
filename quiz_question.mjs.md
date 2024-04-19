@@ -5,7 +5,7 @@
 
 
 ***
-## Constructor
+## constructor
 ```js
     constructor() {
         super();
