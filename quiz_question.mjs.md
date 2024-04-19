@@ -9,7 +9,7 @@ quiz_question.mjs is a web component that will be used by the quiz_manager.mjs (
         this.addStyle();
     }
 ```
-On creation of the web component a shadowDom is attached and all styling is added.
+* On creation of the web component a shadowDom is attached and all styling is added.
 
 ***
 ```js
