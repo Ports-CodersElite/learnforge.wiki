@@ -1,7 +1,7 @@
 # quiz_question.mjs
 ## Basic information
 * Web Componenet
-* Will be used by the quiz_manager.mjs to display question to the user (quiz_manager.mjs not created yet)
+* Will be used by the quiz_manager.mjs to display questions to the user (quiz_manager.mjs not created yet)
 
 ***
 
