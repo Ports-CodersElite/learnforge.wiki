@@ -71,6 +71,10 @@
 ```
 * Adds all CSS and Frontend frameworks (bootstrap) to web component.
 
+```js
+        this.addStyle();
+```
+
 
 ***
 ## setQuestion()
@@ -206,6 +210,6 @@ QuizQuestion.createInPage();
 * ensures functions are called in correct order
 
 ```js
-Question.create(questionAnswer , ['option 1', 'option 2'], questionAnswer);
+Question.create(question, ['option 1', 'option 2'], questionAnswer);
 ```
 
