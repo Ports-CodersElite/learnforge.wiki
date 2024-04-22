@@ -5,10 +5,12 @@
 
 
 ***
-## constructor
+## constructor()
 ```js
     constructor() {
         super();
+        this.shadow = this.attachShadow({ mode: 'open'});
+        this.addStyle();
         this.question;
         this.options = [];
         this.qustionAnswer;
@@ -17,6 +19,9 @@
         this.setQuestion = this.setQuestion.bind(this);
         this.submit = this.submit.bind(this);
         this.setAnswer = this.setAnswer.bind(this);
+        this.create = this.create.bind(this);
+        this.addStyle = this.addStyle.bind(this);
+    }
     }
 ```
 * Creates important variables for use later.
@@ -24,17 +29,26 @@
 
 
 ***
-## connectedCallback
+## connectedCallback()
 ```js
-    connectedCallback() {
-        this.shadow = this.attachShadow({ mode: 'open'});
-        this.addStyle();
+        connectedCallback() {
+        this.correctEvent = new CustomEvent("response", {
+            detail: {
+                name: "correct",
+            },
+        });
+
+        this.incorrectEvent = new CustomEvent("response", {
+            detail: {
+                name: "incorrect",
+            },
+        });
     }
 ```
 * On creation of the web component a shadowDom is attached and all styling is added.
 
 ***
-## setQuestion
+## setQuestion()
 ```js
     setQuestion(_name) {
         if(this.questionHTML === undefined) {
@@ -54,7 +68,7 @@ QuizQuestion.setQuestion('What is the chemical formula for water?');
 ```
 
 ***
-## setOptions
+## setOptions()
 ```js
     //expects an array
     setOptions(_options) {
@@ -69,7 +83,7 @@ QuizQuestion.setOptions(['CO₂', 'H2O', 'CH3COOH', 'C3H6O']);
 
 
 ***
-## setAnswer
+## setAnswer()
 ```js
     setAnswer(_ans) {
         this.qustionAnswer = _ans;
@@ -97,7 +111,7 @@ QuizQuestion.setAnswer('H2O');
 ```
 
 ***
-## createInPage
+## createInPage()
 ```js
     createInPage() {
         this.questionHTML = document.createElement('h1');
@@ -125,7 +139,7 @@ QuizQuestion.createInPage();
 
 
 ***
-## submit
+## submit()
 ```js
     submit(e) {
         console.log("User Ans: " + e.target.textContent);
@@ -151,5 +165,16 @@ QuizQuestion.createInPage();
 * If the button textContent === question answer it displays correctDiv.
 * If the button textContent !== question answer it displays incorrectDiv.
 
-
+## create()
+```js
+    create(_question, _options,  _answer) {
+        this.setAnswer(_answer);
+        this.setOptions(_options);
+        this.setQuestion(_question);
+        this.createInPage();
+    }
+}
+```
+* This function is used to create the element only using one function call
+* ensures functions are called in correct order
 
