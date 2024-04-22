@@ -48,6 +48,31 @@
 * On creation of the web component a shadowDom is attached and all styling is added.
 
 ***
+## addStyle()
+```js
+    addStyle() {
+        this.shadow.innerHTML += `
+            <head>
+                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+                integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+            </head>
+            
+            <body>
+                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+                crossorigin="anonymous"></script>
+            </body>
+
+            <style>
+                .hide{
+                    display: none;
+                }
+            </style>
+```
+* Adds all CSS and Frontend frameworks (bootstrap) to web component.
+
+
+***
 ## setQuestion()
 ```js
     setQuestion(_name) {
@@ -146,6 +171,7 @@ QuizQuestion.createInPage();
         console.log("Ans: " + this.qustionAnswer);
         
         if(e.target.textContent === this.qustionAnswer) {
+            this.dispatchEvent(this.correctEvent);
             // Makes sure incorrect and correct arent displaying at same time
             if(!this.incorrectDiv.classList.contains('hide')){
                 this.incorrectDiv.classList.add('hide');
@@ -153,7 +179,7 @@ QuizQuestion.createInPage();
             this.correctDiv.classList.remove('hide');
             return;
         }
-        
+        this.dispatchEvent(this.incorrectEvent);
         // Makes sure incorrect and correct arent displaying at same time
         if(!this.correctDiv.classList.contains('hide')){
             this.correctDiv.classList.add('hide');
@@ -165,6 +191,8 @@ QuizQuestion.createInPage();
 * If the button textContent === question answer it displays correctDiv.
 * If the button textContent !== question answer it displays incorrectDiv.
 
+***
+
 ## create()
 ```js
     create(_question, _options,  _answer) {
@@ -173,8 +201,11 @@ QuizQuestion.createInPage();
         this.setQuestion(_question);
         this.createInPage();
     }
-}
 ```
 * This function is used to create the element only using one function call
 * ensures functions are called in correct order
+
+```js
+Question.create(questionAnswer , ['option 1', 'option 2'], questionAnswer);
+```
 
