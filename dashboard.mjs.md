@@ -2,6 +2,7 @@
 ## Basic information
 * Main page user sees after logging in
 
+***
 ## eventListeners()
 ```js
 function eventListeners() {
@@ -11,3 +12,5 @@ function eventListeners() {
 }
 ```
 * Links the signOutBtn object to the signOut() function on click
+
+***
