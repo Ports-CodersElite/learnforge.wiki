@@ -4,6 +4,14 @@
 
 ***
 * [constructor()](#constructor)
+* [connectedCallback()](#connectedCallback())
+* [addStyle()](#addStyle())
+* [setQuestion(_name)](#setQuestion(_name))
+* [setOptions(_options)](#setOptions(_options))
+* [setAnswer(_ans)](#setAnswer(_ans))
+* [createInPage()](#createInPage())
+* [submit(e)](#submit(e))
+* [create(_question, _options, _answer)](#create(_question, _options, _answer))
 
 ***
 ## constructor()
