@@ -1,4 +1,4 @@
-# Dashboard.mjs
+# dashboard.mjs
 ## Basic information
 * Main page user sees after logging in
 
