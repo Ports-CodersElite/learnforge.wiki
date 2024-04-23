@@ -1,7 +1,6 @@
 # auth.mjs
 ## Basic information
-* Js
-* ....
+* For authenticating and logins and registrations through Firebase
 
 
 ***
