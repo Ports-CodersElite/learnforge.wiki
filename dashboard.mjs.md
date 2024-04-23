@@ -9,5 +9,4 @@ function eventListeners() {
     displayUserData();
 }
 ```
-* Causes the signOutBtn object to call signOut() when clicked
-
+* Links the signOutBtn object to the signOut() function on click
