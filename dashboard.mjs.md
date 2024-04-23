@@ -2,8 +2,7 @@
 ## Basic information
 * Main page user sees after logging in
 
-```
-js
+```js
 let test = 1;
 
 ```
