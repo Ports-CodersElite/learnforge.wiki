@@ -4,8 +4,8 @@
 
 ***
 * [constructor()](#constructor)
-* [connectedCallback()](#connectedCallback())
-* [addStyle()](#addStyle())
+* [connectedCallback()](#connectedCallback)
+* [addStyle()](#addStyle)
 * [setQuestion(_name)](#setQuestion(_name))
 * [setOptions(_options)](#setOptions(_options))
 * [setAnswer(_ans)](#setAnswer(_ans))
