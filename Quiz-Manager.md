@@ -17,20 +17,43 @@
 ## constructor()
 ```js
 constructor() {
-  super();
-  this.shadow = this.attachShadow({ mode: 'open'});
-  this.addStyle();
-  this.question;
-  this.options = [];
-  this.qustionAnswer;
-  this.setOptions = this.setOptions.bind(this);
-  this.createInPage = this.createInPage.bind(this);
-  this.setQuestion = this.setQuestion.bind(this);
-  this.submit = this.submit.bind(this);
-  this.setAnswer = this.setAnswer.bind(this);
-  this.create = this.create.bind(this);
-  this.addStyle = this.addStyle.bind(this);
-  }
+        super();
+        this.shadow = this.attachShadow({ mode: 'open'});
+        this.manager = this.manager.bind(this);
+        this.questionCreator = this.questionCreator.bind(this);
+        this.questionChecker = this.questionChecker.bind(this);
+        this.quizFeedback = this.quizFeedback.bind(this);
+        this.incorrectQuestions = [];
+        this.quiz = [
+        {
+            question: "Which one is NOT a HTML tag?",
+            options: ["Body","Head","Toes","Footer","Div"],
+            answer: "Toes",
+        },
+        {
+            question: "What is CSS used for?",
+            options: ["fun","styling a html doc","backend"],
+            answer: "styling a html doc",
+        },
+        {
+            question: "What is react used for?",
+            options: ["front-end","back-end","middle"],
+            answer: "front-end",
+        },
+        {
+            question: "What is the base of hexidecimal?",
+            options: ["24","10","12","16","14"],
+            answer: "16",
+        },
+        {
+            question: "What is the base of binary?",
+            options: ["2","10","12","16","14"],
+            answer: "2",
+        },
+        ];
+        this.score = 0;
+        this.questionIndex = 0;
+    }
 ```
 
 ***
