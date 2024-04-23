@@ -3,6 +3,9 @@
 * Container for individual quiz questions as one entity
 
 ***
+* [constructor()](## constructor)
+
+***
 ## constructor()
 ```js
 constructor() {
