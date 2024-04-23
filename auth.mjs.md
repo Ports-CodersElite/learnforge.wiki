@@ -20,3 +20,5 @@
 ```
 * Takes in email, password and role as a string then creates the user with that information.
 * Takes in url to login page/anywhere else.
+
+***
