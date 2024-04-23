@@ -27,14 +27,14 @@ constructor() {
 
 ```js
 connectedCallback() {
-    this.correctEvent = new CustomEvent("response", {
-        detail: {
-            name: "correct",
-        },
+  this.correctEvent = new CustomEvent("response", {
+    detail: {
+      name: "correct",
+      },
     });
-    this.incorrectEvent = new CustomEvent("response", {
-        detail: {
-            name: "incorrect",
+  this.incorrectEvent = new CustomEvent("response", {
+    detail: {
+      name: "incorrect",
         },
     });
 }
