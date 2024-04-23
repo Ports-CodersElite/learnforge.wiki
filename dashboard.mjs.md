@@ -2,6 +2,7 @@
 ## Basic information
 * Main page user sees after logging in
 
+## eventListeners()
 ```js
 function eventListeners() {
     signOutbtn = document.querySelector('.signOut');
