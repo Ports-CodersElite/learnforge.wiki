@@ -10,4 +10,4 @@ function joinClass() {
     db.joinClass(sessionStorage.getItem("uid"), joinCodeInput.value);
 }
 ```
-
+* sends a request to add current logged in user to a class with a given code
