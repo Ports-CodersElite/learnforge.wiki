@@ -3,7 +3,9 @@
 * This file is a HTML element that consists of a given quiz, which is contained within a quiz list
 
 ## Class definition
-```js class QuizList extends HTMLElement ```
+```js 
+class QuizList extends HTMLElement
+```
 
 ***
 ## Constructor
