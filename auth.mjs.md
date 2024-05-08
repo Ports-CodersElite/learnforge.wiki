@@ -6,16 +6,26 @@
 ***
 ## createUser(email, password, role, redirUrl)
 ```js
-    export function createUser(email, password, role, redirUrl) {
-      createUserWithEmailAndPassword(auth, email, password, redirUrl)
-        .then((userCredential) => {
-          setDbRole(role, userCredential);
-          alert(`${userCredential.user.email} Has been created.`);
-          window.location.href = redirUrl;
-        })
-        .catch((error) => {
-          alert(`ERROR CODE: ${error.code} ERROR MESSAGE: ${error.message}`);
-        });
+    export function createUser(fname, mname, lname, email, password, role, redirUrl) {
+  createUserWithEmailAndPassword(auth, email, password, redirUrl)
+    .then((userCredential) => {
+      setDbRole(role, userCredential);
+      alert(`${userCredential.user.email} Has been created.`);
+
+      let payload = [userCredential.user.uid, fname, mname, lname, email, role]
+      console.log(userCredential.user.uid);
+      fetch('/new-user', {
+        method: 'POST',
+        headers: {
+        'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+    });
+      window.location.href = redirUrl;
+    })
+    .catch((error) => {
+      alert(`ERROR CODE: ${error.code} ERROR MESSAGE: ${error.message}`);
+    });
 }
 ```
 * Takes in email, password and role as a string then creates the user with that information.
@@ -40,7 +50,7 @@ async function setDbRole(_role, userCredential) {
 export function signIn(email, password, redirectUrl) {
   if (auth.currentUser) {
     signOutFn('../index.html');
-  } 
+  }
 
   //sign in with auto redirect
   signInWithEmailAndPassword(auth, email, password)
