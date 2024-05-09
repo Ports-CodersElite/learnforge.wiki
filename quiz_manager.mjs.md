@@ -61,17 +61,15 @@ constructor() {
 
 ```js
 connectedCallback() {
-  this.correctEvent = new CustomEvent("response", {
-    detail: {
-      name: "correct",
-    },
-  });
-  this.incorrectEvent = new CustomEvent("response", {
-    detail: {
-      name: "incorrect",
-    },
-  });
-}
+        this.addStyle();
+        this.quiz = JSON.parse(sessionStorage.getItem('selectedQuiz'));
+        sessionStorage.removeItem('selectedQuiz');
+        this.scoreHTML = document.createElement('h1');
+        this.scoreHTML.textContent = "Score: " + this.score + " / " + this.quiz.length;
+        this.scoreHTML.classList.add('score-text');
+        this.shadow.append(this.scoreHTML);
+        this.manager();
+    }
 ```
 
 ***
