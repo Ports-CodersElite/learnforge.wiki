@@ -55,23 +55,25 @@ constructor() {
         this.questionIndex = 0;
     }
 ```
-
+*Initalises all needed variables for later use.
 ***
 ## connectedCallback()
 
 ```js
 connectedCallback() {
-        this.addStyle();
-        this.quiz = JSON.parse(sessionStorage.getItem('selectedQuiz'));
-        sessionStorage.removeItem('selectedQuiz');
-        this.scoreHTML = document.createElement('h1');
-        this.scoreHTML.textContent = "Score: " + this.score + " / " + this.quiz.length;
-        this.scoreHTML.classList.add('score-text');
-        this.shadow.append(this.scoreHTML);
-        this.manager();
-    }
+  this.correctEvent = new CustomEvent("response", {
+    detail: {
+      name: "correct",
+    },
+  });
+  this.incorrectEvent = new CustomEvent("response", {
+    detail: {
+      name: "incorrect",
+    },
+  });
+}
 ```
-
+*Sets CustomEvents which triggered to show if the question is correct/incorrect.
 ***
 ## addStyle()
 ```js
@@ -96,7 +98,7 @@ addStyle() {
         `
     }
 ```
-
+* Adds all styling to this web component
 ***
 ## setQuestion(_name)
 
@@ -111,7 +113,7 @@ setQuestion(_name) {
         this.questionHTML.textContent = _name;
     }
 ```
-
+* Sets the Question
 ***
 ## setOptions(_options)
 
@@ -120,6 +122,7 @@ setOptions(_options) {
         this.options = _options;
     }
 ```
+* Sets options from which the users chooses.
 
 ***
 ## setAnswer(_ans)
@@ -141,7 +144,7 @@ setAnswer(_ans) {
         this.shadow.append(this.correctDiv, this.incorrectDiv);
     }
 ```
-
+* Sets Answers
 ***
 ## createInPage()
 
@@ -162,7 +165,7 @@ createInPage() {
         }
     }
 ```
-
+* Creates the element on the ShadowDOM.
 ***
 ## submit(e)
 
@@ -188,7 +191,7 @@ submit(e) {
         this.incorrectDiv.classList.remove('hide');
     }
 ```
-
+* This checks if the answer is correct/incorrect.
 ***
 ## create(_question, _options, _answer)
 
@@ -200,3 +203,4 @@ create(_question, _options,  _answer) {
         this.createInPage();
     }
 ```
+* This creates the question and sets all its attributes.
