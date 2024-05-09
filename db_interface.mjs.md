@@ -23,6 +23,8 @@ export function openDb(callback) {
     }
 }
 ```
+* Opens the database if not already open so it can be read from and written to
+* Success status returned through callback
 
 ***
 ## createStudent(id, fname, mname, lname, email)
@@ -38,7 +40,7 @@ export function createStudent(id, fname, mname, lname, email) {
     });
 }
 ```
-*
+* Adds a student to the database
 
 ***
 ## createLecturer(id, fname, mname, lname, email)
@@ -54,7 +56,7 @@ export function createLecturer(id, fname, mname, lname, email) {
     })
 }
 ```
-*
+* Adds a lecturer to the database
 
 ***
 ## displayStudentDetails()
@@ -73,7 +75,7 @@ export function displayStudentDetails() {
     })
 }
 ```
-*
+* Displays the student details table in the console, used for debugging
 
 ***
 ## displayTable(table)
@@ -92,7 +94,7 @@ export function displayTable(table) {
     })
 }
 ```
-*
+* Used to display a given table from the database in the console, for debugging
 
 ***
 ## getProfile(uid, callback)
@@ -114,7 +116,8 @@ export function getProfile(uid, callback) {
     });
 }
 ```
-*
+* Retrieves a user profile from the database, either lecturer or student
+* Returned through callback
 
 ***
 ## updateUserProfile(uid, column, newValue,  callback)
@@ -139,7 +142,7 @@ export function updateUserProfile(uid, column, newValue,  callback) {
     });
 }
 ```
-*
+* updates the profile information of a given student or lecturer
 
 ***
 ## createQuiz(uid, quizTitle, quizData)
@@ -186,7 +189,8 @@ export function createQuiz(uid, quizTitle, quizData) {
     });
 }
 ```
-*
+* Adds a quiz to the database
+* Generates a random id that isn't in use
 
 ***
 ## getQuizzesFromLecturer(lecturerId, callback)
@@ -212,7 +216,8 @@ export function getQuizzesFromLecturer(lecturerId, callback) {
     })
 }
 ```
-*
+* Retrieves all the quizzes made by a given lecturer
+* Returned through callback
 
 ***
 ## createClass(lecturerId, className, joinCode, callback)
@@ -242,7 +247,7 @@ export function createClass(lecturerId, className, joinCode, callback) {
     });
 }
 ```
-*
+* Adds a class to the database, the join code doubles as a primary key
 
 ***
 ## addStudentToClass(studentId, joinCode, callback)
@@ -269,7 +274,7 @@ export function addStudentToClass(studentId, joinCode, callback) {
     }
 }
 ```
-*
+* Adds an given student to a given class
 
 ***
 ## getClassesFromLecturer(lecturerId, callback)
@@ -294,6 +299,8 @@ export function getClassesFromLecturer(lecturerId, callback) {
     });
 }
 ```
+* Retrieves all the classes made by a given lecturer
+* Returned through callback
 
 ***
 ## getClassesFromStudent(studentId, callback)
@@ -317,7 +324,8 @@ export function getClassesFromStudent(studentId, callback) {
     })
 }
 ```
-*
+* Retrieves all the classes a given student is apart of
+* Returned through callback
 
 ***
 ## getQuizzesFromClass(joinCode, callback)
@@ -348,7 +356,8 @@ export function getQuizzesFromClass(joinCode, callback) {
 
 }
 ```
-*
+* Gets all the quizzes assigned to a given class
+* Returned through callback
 
 ***
 ## addQuizToClass(quizId, joinCode, description, callback)
@@ -385,4 +394,4 @@ export function addQuizToClass(quizId, joinCode, description, callback) {
     })
 }
 ```
-*
+* Assigns a given quiz to a given class
