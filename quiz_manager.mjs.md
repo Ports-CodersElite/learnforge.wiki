@@ -199,8 +199,7 @@ questionChecker(e) {
 *
 
 ***
-##
-
+## quizFeedback()
 ```js
 quizFeedback() {
         this.scoreHTML.remove();
