@@ -18,6 +18,7 @@ export function submitUser(id, fname, mname, lname, email, role) {
     console.log("SENDING " + JSON.stringify(payload));
 }
 ```
+* Requests to create user in database
 
 ***
 ## getProfileData(uidInput, callback)
@@ -37,6 +38,8 @@ export function getProfileData(uidInput, callback) {
     })
 }
 ```
+* Requests user data from server
+* Returns via callback
 
 ***
 ## export function updateUserProfile(uid, column, newValue)
@@ -52,6 +55,7 @@ export function updateUserProfile(uid, column, newValue) {
     });
 }
 ```
+* Requests server to update a value of a users profile
 
 ***
 ## export function uploadQuiz(uid, quizTitle, quizData)
@@ -68,6 +72,7 @@ export function uploadQuiz(uid, quizTitle, quizData) {
     })
 }
 ```
+* Requests server to create a quiz in the database
 
 ***
 ## export function createClass(lecturer_id, className, joinCode)
@@ -83,6 +88,7 @@ export function createClass(lecturer_id, className, joinCode) {
     })
 }
 ```
+* Requests to server to create a class in database
 
 ***
 ## export function getClass(lecturer_id, callback)
@@ -102,6 +108,8 @@ export function getClass(lecturer_id, callback) {
     })
 }
 ```
+* Requests server to retrieve all classes created by a lecturer
+* Returned via callback
 
 ***
 ## export function getQuizzes(lecturerId, callback)
@@ -121,6 +129,8 @@ export function getQuizzes(lecturerId, callback) {
     })
 }
 ```
+* Requests server to retrieve all quizzes created by a lecturer
+* Returned via callback
 
 ***
 ## export function joinClass(studentId, joinCode)
@@ -141,5 +151,6 @@ export function joinClass(studentId, joinCode) {
     })
 }
 ```
+* Requests to server to add a student to a class via join code
 
 ***
