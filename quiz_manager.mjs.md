@@ -55,7 +55,7 @@ constructor() {
         this.questionIndex = 0;
     }
 ```
-*Initalises all needed variables for later use.
+* Initalises all needed variables for later use.
 ***
 ## connectedCallback()
 
@@ -73,7 +73,7 @@ connectedCallback() {
   });
 }
 ```
-*Sets CustomEvents which triggered to show if the question is correct/incorrect.
+* Sets CustomEvents which triggered to show if the question is correct/incorrect.
 ***
 ## addStyle()
 ```js
