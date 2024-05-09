@@ -3,17 +3,6 @@
 * Container for individual quiz questions as one entity
 
 ***
-* [constructor()](#constructor)
-* [connectedCallback()](#connectedCallback)
-* [addStyle()](#addStyle)
-* [setQuestion(_name)](#setquestion_name)
-* [setOptions(_options)](#setoptions_options)
-* [setAnswer(_ans)](#setanswer_ans)
-* [createInPage()](#createinpage)
-* [submit(e)](#submite)
-* [create(_question, _options, _answer)](#create_question-_options-_answer)
-
-***
 ## constructor()
 ```js
 constructor() {
