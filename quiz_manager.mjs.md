@@ -77,128 +77,184 @@ connectedCallback() {
 ```js
 addStyle() {
         this.shadow.innerHTML += `
-            <head>
-                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-                integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-            </head>
-            
-            <body>
-                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-                integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-                crossorigin="anonymous"></script>
-            </body>
+        <head>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+            integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+        </head>
 
-            <style>
-                .hide{
-                    display: none;
-                }
-            </style>
+        <body>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+            crossorigin="anonymous"></script>
+        </body>
+
+        <style>
+
+            h1{
+                display: block;
+                margin: auto;
+                max-width: vw;
+            }
+
+            #progressBarContainer{
+                display: block;
+                margin: auto;
+                width: 20%;
+            }
+
+            .cardStyle {
+                display: block;
+                margin: auto;
+                max-width: 40vw;
+            }
+
+            .feedback-box{
+                background: #e0e0e0;
+                border-radius: 1em;
+                margin: 1em;
+                padding: 2em;
+                font-size: large;
+              
+                flex-grow: 1;
+                height: 20vh;
+              
+                display: flex;
+                flex-direction: column;
+              
+                text-decoration: none;
+                transition: background 0.2s ease;
+                  -webkit-transition: background 0.2s ease;
+                  -moz-transition: background 0.2s ease;
+                  -o-transition: background 0.2s ease;
+                  -ms-transition: background 0.2s ease;
+              }
+
+              h4{
+                margin-left: 1em;
+                font-style: normal;
+                font-size: large;
+                color: rgba(0, 0, 0, 0.553);
+              }
+
+              h1{
+                padding: 1em;
+              }
+
+              h2{
+                text-align: start;
+              }
+
+              .score-text{
+                padding: 2em;
+                margin-left: 1em;
+                font-style: normal;
+                font-size: large;
+                color: rgba(0, 0, 0, 0.553);
+              }
+            
+              }
+        </style>
         `
     }
 ```
 * Adds all styling to this web component
-***
-## setQuestion(_name)
 
+***
+## manager()
 ```js
-setQuestion(_name) {
-        if(this.questionHTML === undefined) {
-            this.questionHTML = document.createElement('h1');
-            this.questionHTML.textContent = _name;
-            this.shadow.append(this.questionHTML);
+manager() {
+        if (this.quiz.length > this.questionIndex) {
+            this.questionCreator();
             return;
         }
-        this.questionHTML.textContent = _name;
+        this.quizFeedback();
     }
 ```
-* Sets the Question
-***
-## setOptions(_options)
 
+***
+## questionCreator()
 ```js
-setOptions(_options) {
-        this.options = _options;
+questionCreator() {
+        this.question = document.createElement('quiz-question');
+        this.question.create(this.quiz[this.questionIndex].question, this.quiz[this.questionIndex].options, this.quiz[this.questionIndex].answer);
+        this.question.addEventListener('response', this.questionChecker);
+        this.shadow.append(this.question);
     }
 ```
-* Sets options from which the users chooses.
+* 
 
 ***
-## setAnswer(_ans)
-
+## questionChecker(e)
 ```js
-setAnswer(_ans) {
-        this.qustionAnswer = _ans;
-
-        // Hidden on creation
-        this.correctDiv = document.createElement('div');
-        this.correctDiv.classList.add(['alert'], ['alert-success'], ['hide']);
-        this.correctDiv.textContent = "Correct";
-
-        // Hidden on creation
-        this.incorrectDiv = document.createElement('div');
-        this.incorrectDiv.classList.add(['alert'], ['alert-danger'], ['hide']);
-        this.incorrectDiv.textContent = "Incorrect. Answer: " + this.qustionAnswer;
-
-        this.shadow.append(this.correctDiv, this.incorrectDiv);
-    }
-```
-* Sets Answers
-***
-## createInPage()
-
-```js
-createInPage() {
-        this.questionHTML = document.createElement('h1');
-        this.questionHTML.textContent = this.question;
-        this.questionHTML.classList.add('fs-1');
-
-        this.shadow.append(this.questionHTML);
-
-        for(let i = 0; i < this.options.length; i++){
-            const btn = document.createElement('button');
-            btn.textContent = this.options[i];
-            btn.classList.add(['btn'], ['btn-primary'], ['m-2']);
-            btn.addEventListener('click', this.submit);
-            this.shadow.append(btn);
-        }
-    }
-```
-* Creates the element on the ShadowDOM.
-***
-## submit(e)
-
-```js
-submit(e) {
-        console.log("User Ans: " + e.target.textContent);
-        console.log("Ans: " + this.qustionAnswer);
-        
-        if(e.target.textContent === this.qustionAnswer) {
-            this.dispatchEvent(this.correctEvent);
-            // Makes sure incorrect and correct arent displaying at same time
-            if(!this.incorrectDiv.classList.contains('hide')){
-                this.incorrectDiv.classList.add('hide');
-            }
-            this.correctDiv.classList.remove('hide');
+questionChecker(e) {
+        if (e.detail.name === 'correct') {
+            this.score += 1;
+            this.scoreHTML.textContent = "Score: " + this.score + " / " + this.quiz.length;
+            this.question.remove();
+            this.questionIndex++;
+            this.manager();
             return;
         }
-        this.dispatchEvent(this.incorrectEvent);
-        // Makes sure incorrect and correct arent displaying at same time
-        if(!this.correctDiv.classList.contains('hide')){
-            this.correctDiv.classList.add('hide');
+
+        if (this.quiz.length > this.questionIndex) {
+            this.incorrectQuestions.push(this.quiz[this.questionIndex]); 
         }
-        this.incorrectDiv.classList.remove('hide');
+
+        this.questionIndex++;
+        this.question.remove();
+        this.manager();
     }
 ```
-* This checks if the answer is correct/incorrect.
+*
+
 ***
-## create(_question, _options, _answer)
+##
 
 ```js
-create(_question, _options,  _answer) {
-        this.setAnswer(_answer);
-        this.setOptions(_options);
-        this.setQuestion(_question);
-        this.createInPage();
+quizFeedback() {
+        this.scoreHTML.remove();
+        this.feedbackTitle = document.createElement('h1');
+        this.feedbackTitle.textContent = 'Feedback';
+
+        this.feedbackScore = document.createElement('h3');
+        this.feedbackScore.textContent = `You scored: ${this.score} / ${this.quiz.length}`;
+
+        this.feedbackPercent = document.createElement('h4');
+        this.feedbackPercent.textContent = `For an overall ${this.score / this.quiz.length * 100}%.`;
+
+        this.feedbackIncorrectQs = document.createElement('h2');
+        this.feedbackIncorrectQs.classList.add('mt-5')
+        this.feedbackIncorrectQs.textContent = 'Your Incorrect Questions:';
+
+        this.shadow.append(this.feedbackTitle, this.feedbackScore, this.feedbackPercent, this.feedbackIncorrectQs);
+
+        console.log( this.incorrectQuestions );
+        for(let i = 0; i < this.incorrectQuestions.length; i++){
+            const card = document.createElement('div');
+            card.classList.add(['feedback-box'], ['mb-3']);
+
+            const cardHeader = document.createElement('div');
+            cardHeader.classList.add(['card-header']);
+            cardHeader.textContent = 'Question';
+            
+            const cardBody = document.createElement('div');
+            cardBody.classList.add(['card-body']);
+
+            const cardTitle = document.createElement('h5');
+            cardTitle.classList.add(['card-title']);
+            cardTitle.textContent = this.incorrectQuestions[i].question;
+
+            const cardText = document.createElement('p');
+            cardText.classList.add(['card-text']);
+            cardText.textContent = "Correct Answer: " + this.incorrectQuestions[i].answer;
+
+            card.append(cardHeader);
+            cardHeader.append(cardBody);
+            cardBody.append(cardTitle, cardText);
+
+            this.shadow.append(card);
+        }
     }
+}
 ```
-* This creates the question and sets all its attributes.
+*
