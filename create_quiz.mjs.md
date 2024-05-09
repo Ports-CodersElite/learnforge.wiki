@@ -10,7 +10,7 @@ function init() {
     quiz_creator.addEventListener('quiz-created', uploadQuizToDb);
 }
 ```
-* 
+* Init for when page loads
 
 ***
 ## uploadQuizToDb(e)
@@ -25,5 +25,5 @@ function uploadQuizToDb(e) {
     db.uploadQuiz(uid, quiz_creator.output.quizName, JSON.stringify(quiz_creator.output.questions));
 }
 ```
-* 
+* Uploads quiz from page into database
 
