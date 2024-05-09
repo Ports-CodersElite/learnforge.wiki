@@ -1,6 +1,6 @@
 # class_creator.mjs
 ## Basic information
-* 
+* Manages functionality for the class creator page
 
 ***
 ## obtainInputs()
@@ -13,7 +13,7 @@ function obtainInputs() {
     return inputData;
 }
 ```
-* 
+* Retrieves input data from inserted from the user in html
 
 ***
 ## emptyInputValues()
@@ -24,7 +24,7 @@ function emptyInputValues() {
     }
 }
 ```
-* 
+* Checks if values user entered are empty
 
 ***
 ## updateClassDetails()
@@ -39,7 +39,7 @@ function updateClassDetails() {
     lectureId = inputData[0];
 }
 ```
-* 
+* Creates a class based on values user entered
 
 ## returnID ()
 ```js
@@ -48,7 +48,7 @@ export function returnID () {
     return lectureId;
 }
 ```
-* 
+* Retrieves lecturerId
 
 ***
 ## removeInputBoxes()
@@ -60,7 +60,7 @@ function removeInputBoxes() {
     }
 }
 ```
-* 
+* Removes input boxes from page in html
 
 ***
 ## createMessage(message)
@@ -82,4 +82,4 @@ function createMessage(message) {
     divContainer.append(link)
 }
 ```
-* 
+* Create verification message
