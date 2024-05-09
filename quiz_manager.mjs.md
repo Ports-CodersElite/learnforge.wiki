@@ -45,9 +45,10 @@ constructor() {
     }
 ```
 * Initalises all needed variables for later use.
+
+
 ***
 ## connectedCallback()
-
 ```js
 connectedCallback() {
         this.addStyle();
@@ -60,7 +61,8 @@ connectedCallback() {
         this.manager();
     }
 ```
-* Sets CustomEvents which triggered to show if the question is correct/incorrect.
+* 
+
 ***
 ## addStyle()
 ```js
