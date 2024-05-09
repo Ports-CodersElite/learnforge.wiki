@@ -119,3 +119,4 @@ confirmQuestion() {
 
     }
 ```
+* Goes through options setting them to be used for the quiz, Also checks for the correct answer then pushes that into the correct array.
