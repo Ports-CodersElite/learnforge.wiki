@@ -91,6 +91,6 @@ setOption() {
         this.optionText = this.optionInput.value;
     }
 ```
-* So option can be ready easily from other locations
+* So option can be assigned and ready for use by quiz_creator_question.mjs
 * Gets called in the quiz_creator_question.mjs
 
